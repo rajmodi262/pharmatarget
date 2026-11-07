@@ -35,8 +35,12 @@
 | 4.19 | `src/ds/placebo.py`: negative-control treatment (unrelated companies' meals), randomisation inference, dose-response, pre-period outcome. 2/3: survives randomisation (p < 0.005) and rises with dose (+0.47 -> +0.68 -> +1.16); unrelated meals +0.33 pts, so the brand-specific effect is +0.32 to +0.65 pts. Grade tightened from a two-way rule to pass/partial/fail after the first run, disclosed in the module; it sits on the half-size line and can flip partial/fail between runs | Model Lab section 05 |
 | 4.20 | `config/economics.yaml`: net price and rep cost now cite sources (BMS/Pfizer WAC $594.10, Oregon PDAB 31% gross-to-net, KFF DTC $346, CMS 2026 MFP $231; Cutting Edge 2008 $175k ~= $255k in 2024 dollars); shown on the Method page | |
 | 4.21 | Real-data re-run of every stale stage with `src/run.py` (18 stages, clean). Territory CV 0.127 -> 0.129 after the geography rebuild; territory-split pilot power 70% -> 72% at 6 months. Recommendation and business case unchanged | |
+| 4.22 | Placebo negative control now uses the repeated-split DML median (Chernozhukov et al. 2018, section 3.4) over 5 fold assignments for both the main and the negative-control estimate, so the grade no longer depends on the seed. Result: ratio 0.50 (0.48-0.52 across splits), graded partial; brand-specific effect +0.33 to +0.65 pts | Placebo reading publishes the per-split range |
+| 4.23 | Analyst pack: `sql/analysis/` (ten questions, each with its finding in words) and `src/report/sql_answers.py`, which runs them over the marts and writes `docs/SQL_ANALYSIS.md`. SQL Q1 shows the modelled molecule gaining ~4 share pts a year in the real data, so the charter's "flat share" is labelled a case premise in the README | `make sql` |
+| 4.24 | `src/report/excel_model.py` writes `outputs/PharmaTarget_BusinessCase.xlsx`: inputs with a Low/Base/High switch, force economics, a response x price sensitivity grid, the minimax-regret table and the value-of-pilot table, all as live formulas over model outputs | `make excel` |
+| 4.25 | Business-analysis pack in `docs/ba/` (requirements with user stories and acceptance criteria, KPI dictionary, as-is/to-be process map, stakeholder map and RACI, UAT) and `docs/INTERVIEW_DEFENCE.md`; README opens with a by-role "start here" table. Fixed a literal `\n` in the Makefile's .PHONY line | |
 
-Tests: 235 Python, 73 web.
+Tests: 240 Python, 73 web.
 
 ---
 

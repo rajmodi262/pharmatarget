@@ -1,6 +1,6 @@
 # Model card: PharmaTarget prescriber ranking
 
-*Generated 2026-10-31 from `data/manifest.json` by `python -m src.report.ds_report`.*
+*Generated 2026-11-07 from `data/manifest.json` by `python -m src.report.ds_report`.*
 
 ## What it is
 A ranking of Medicare Part D anticoagulant prescribers for field-force targeting:

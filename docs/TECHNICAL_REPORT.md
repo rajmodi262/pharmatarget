@@ -1,6 +1,6 @@
 # PharmaTarget: technical report
 
-*Generated 2026-10-31 from the pipeline output. Figures in `outputs/figures/DS*.png`.*
+*Generated 2026-11-07 from the pipeline output. Figures in `outputs/figures/DS*.png`.*
 
 ## 1. Problem
 Rank about 267,000 Medicare anticoagulant prescribers so a 60-rep field force (k =
@@ -92,13 +92,13 @@ Sensitivity (Cinelli and Hazlett, 2020): robustness value 1.1%
 erase it. Reading: a small, fragile association; the pilot is the causal test.
 
 **Falsification tests** (`src/ds/placebo.py`), each with its failure condition stated
-before it was run -- 2/3 passed:
+before it was run -- 2/3 (negative control partial) passed:
 
 - Negative-control treatment (a meal from a company with no anticoagulant, holding this
-  brand's meals fixed): 0.327 pts
-  [0.126, 0.528] -- fail.
+  brand's meals fixed): 0.324 pts
+  [0.122, 0.526] -- partial.
   Read as the part of the estimate that is not specific to this brand: the brand-specific
-  effect is [0.324, 0.651] share points.
+  effect is [0.326, 0.65] share points.
 - Randomisation inference (brand-meal flag shuffled within specialty x prior-promotion
   strata): p = 0.0 --
   pass.

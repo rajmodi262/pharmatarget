@@ -5,6 +5,16 @@ headcount, and redraw the territories.** In a year the model never saw, that
 list captured **1.19× [1.16, 1.21]** the share gains of today's volume-ranked
 list while keeping **91% [89%, 92%]** of its absolute growth. Same reps, same cost.
 
+**Start here, by what you're hiring for:**
+
+| If you're reviewing for | Open | 5-minute takeaway |
+|---|---|---|
+| **Consulting** | [Executive deck](outputs/PharmaTarget_Executive.pdf) · [One-pager](outputs/PharmaTarget_OnePager.pdf) | Answer first, evidence class on every claim, a pilot that turns the unknown into a decision |
+| **Data science** | [Technical report](docs/TECHNICAL_REPORT.md) · [Model card](docs/MODEL_CARD.md) | The ML "win" was regression to the mean; a value-aligned target fixed it; the best model finds 58% of the achievable maximum |
+| **Data analytics** | [SQL analysis pack](docs/SQL_ANALYSIS.md) · [Excel business case](outputs/PharmaTarget_BusinessCase.xlsx) | Ten business questions answered in SQL over 39 GB; a live-formula model with scenario switches |
+| **Business analysis** | [Requirements](docs/ba/REQUIREMENTS.md) · [KPI dictionary](docs/ba/KPI_DICTIONARY.md) · [Process map](docs/ba/PROCESS_MAP.md) · [RACI](docs/ba/STAKEHOLDERS_RACI.md) · [UAT](docs/ba/UAT.md) | User stories with acceptance criteria, as-is/to-be, and a rollout plan for the Call List |
+| **Any interview** | [Interview defence](docs/INTERVIEW_DEFENCE.md) | The hardest questions about this project, answered in three sentences each |
+
 A field-strategy engagement for a branded DOAC (modelled on apixaban), built
 end to end on **real** CMS data: ~39 GB of Medicare Part D and Open Payments
 files covering **1,380,665 prescribers** (267,171 who write the class),
@@ -40,6 +50,12 @@ Northwind Pharma markets a branded DOAC with a fixed field force of 60 reps,
 roughly $15M/year fully loaded, and flat share. The force is targeted the way
 the industry targets by default: rank prescribers by prescription volume, call
 the top deciles.
+
+*The client is fictional; the data is not. In the real Medicare files the
+modelled molecule gains about 4 share points a year
+([SQL Q1](docs/SQL_ANALYSIS.md)), so "flat share" is the case premise, not a
+finding. Nothing below depends on it: the question that survives is where the
+next points come from with the same 60 reps.*
 
 That rule cannot see headroom. A cardiologist writing 400 class fills at 91%
 brand share has almost nothing left to win; an internist writing 120 at 6%
@@ -259,7 +275,7 @@ is written up in **[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)** with a
 | How uncertain is it? | Two-part forecast: P(still writes the brand) + conformalised quantile regression | Hurdle AUC 0.870; 90% intervals cover 90.0% in period, 89.3% out of time |
 | Where is it wrong, and for whom? | Errors and list representation by specialty, size, region, rural | Rural fair (ratio 0.93); primary care and NP/PA long tail under-reached → non-personal channels |
 | What is causal? | Double ML with cross-fitted GBMs + Cinelli–Hazlett sensitivity | +0.65 share pts [0.43, 0.87] vs +1.60 naive; robustness value 1.1%: fragile → pilot |
-| Does the causal estimate fail where it should? | Negative-control treatment (unrelated companies' meals), randomisation inference, dose-response, pre-period outcome | 2/3: survives randomisation (p < 0.005) and rises with dose (+0.47 → +0.68 → +1.16 pts), but unrelated meals show +0.33 pts too, so the brand-specific effect is **+0.32 to +0.65 pts**. Reps call on prescribers whose share just fell (-0.70 pts), which inflates naive estimates |
+| Does the causal estimate fail where it should? | Negative-control treatment (unrelated companies' meals), randomisation inference, dose-response, pre-period outcome | 2/3: survives randomisation (p < 0.005) and rises with dose (+0.47 → +0.68 → +1.16 pts), but unrelated meals show +0.32 pts too (half the effect, on the line across five DML splits), so the brand-specific effect is **+0.33 to +0.65 pts**. Reps call on prescribers whose share just fell (-0.70 pts), which inflates naive estimates |
 | Who is persuadable? | Doubly-robust uplift learner, value-aligned, Qini on held-out folds | Monotone decile staircase (rank corr 0.988); recommend an **uplift arm in the pilot** |
 | Why does it say that? | Exact TreeSHAP from an XGBoost replica, per prescriber (Targets drawer) | Fidelity ρ 0.973; agreement with permutation importance ρ 0.94 |
 | Which choices matter? | Seven ablations | Practice features carry the model (-4.7 pts without them); two simpler variants pre-declared for next year, not adopted on the test set |
@@ -353,7 +369,7 @@ browsable list is a subset.
 | `make download` | Fetch CMS sources (streamed and filtered) |
 | `make run` / `make stages` | Resumable runner on real data / list what is stale |
 | `make web-install && make web` | Frontend dev server on :5173 |
-| `make test` | 235 Python tests (plus 73 frontend tests via `make web-test`) |
+| `make test` | 240 Python tests (plus 73 frontend tests via `make web-test`) |
 | `make ci` | Everything CI checks: lint, tests, web typecheck, tests and build |
 | `make docker` | Build and run the production image (non-root, health-checked) |
 | `mlflow ui --backend-store-uri ./mlruns` | Every tracked model run: parameters, metrics, artifacts |
@@ -468,12 +484,15 @@ src/models/  opportunity · callplan · backtest · challenger · call_response
 src/ds/      shrinkage · evaluation · ceiling · conformal · errors · causal · placebo
              uplift · explain
              ablation · drift · contracts · network · tracking (MLflow)
-docs/        technical report, model card, data card (generated from the pipeline)
+docs/        technical report, model card, data card, SQL analysis (generated from the pipeline)
+docs/ba/     requirements, KPI dictionary, process map, stakeholders and RACI, UAT
+sql/analysis/ ten analyst questions in SQL, each with its finding
 api/         18 routes, DuckDB over parquet, a cursor per request, filtering in SQL
 web/         React 18 + TS + Vite, nine routes plus story and present modes, hand-rolled SVG charts
-tests/       235 tests — manifest isolation, leakage guards, decision rule,
+tests/       240 tests — manifest isolation, leakage guards, decision rule,
              contiguity floors, suppression identities, matching balance,
              API contracts against the deploy bundle, the runner's staleness logic
+src/report/  executive deck, data-science docs, SQL pack, Excel business case
 src/run.py   resumable, dependency-aware runner (run_all.ps1 wraps it on Windows)
 .github/     CI: lint; tests, pipeline and reports under coverage; API smoke;
              web typecheck/tests/build; committed-build check; Docker health check

@@ -1,4 +1,5 @@
-.PHONY: help install install-lock sample demo data real run stages api test coverage lint \n        web-install web web-build web-check web-test docker ci clean all
+.PHONY: help install install-lock sample demo data real run stages api test coverage lint \
+        sql excel analyst web-install web web-build web-check web-test docker ci clean all
 
 PY ?= python
 
@@ -20,6 +21,7 @@ help:
 	@echo "  make ci        everything CI checks: lint, tests, web typecheck/tests/build"
 	@echo "  make docker    build and run the production image on :8000"
 	@echo "  make lint      ruff"
+	@echo "  make analyst  SQL pack (docs/SQL_ANALYSIS.md) + Excel business case"
 	@echo "  make all       sample + test + lint"
 	@echo ""
 	@echo "  make web-install   npm install for the React app"
@@ -55,6 +57,15 @@ run:
 
 stages:
 	$(PY) -m src.run --list
+
+# Analyst deliverables, generated from the marts and the manifest.
+sql:
+	$(PY) -m src.report.sql_answers
+
+excel:
+	$(PY) -m src.report.excel_model
+
+analyst: sql excel
 
 sensitivity:
 	$(PY) -m src.etl.build_marts --all-modes

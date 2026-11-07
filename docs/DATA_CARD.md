@@ -1,6 +1,6 @@
 # Data card
 
-*Generated 2026-10-31 by `python -m src.report.ds_report`.*
+*Generated 2026-11-07 by `python -m src.report.ds_report`.*
 
 ## Sources (all public)
 | Source | Use | Years |

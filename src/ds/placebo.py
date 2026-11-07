@@ -18,6 +18,12 @@ count against it stated before it is run:
      stricter than that rule, and the change is disclosed rather than hidden.
      Either way the negative-control effect is read as the share of the main
      estimate that is not specific to this brand, and subtracted.
+     STABILITY. A single 5-fold split put the ratio at 0.50-0.51 and the grade
+     flipped between partial and fail from run to run. Both the main and the
+     negative-control estimates now use the repeated-split median of
+     Chernozhukov et al. (2018, section 3.4) over N_SPLITS random fold
+     assignments, and the grade is taken on that, so it no longer depends on
+     the seed. The share of splits that cross the half-size line is reported.
 
   2. RANDOMISATION INFERENCE. Shuffle the brand-meal flag within specialty x
      prior-promotion strata, 200 times, and re-estimate. The real estimate
@@ -52,6 +58,31 @@ from src.utils.io import get_logger, record, write_parquet
 log = get_logger(__name__)
 
 N_PERM = 200
+N_SPLITS = 5
+
+
+def repeated_split(X: np.ndarray, y: np.ndarray, d: np.ndarray, seeds: range,
+                   ) -> tuple[dict[str, float], list[dict[str, float]], np.ndarray, np.ndarray]:
+    """DML over several fold assignments, aggregated by the median.
+
+    theta is the median across splits; the variance adds each split's spread
+    around it (Chernozhukov et al. 2018, eq. 3.7), so split noise widens the
+    interval instead of moving the point. Returns the first split's residuals
+    for tests that need them.
+    """
+    ests, first = [], None
+    for s in seeds:
+        ry, rd = crossfit_residuals(X, y, d, True, seed=s)
+        ests.append(plr(ry, rd))
+        if first is None:
+            first = (ry, rd)
+    th = np.array([e["theta"] for e in ests])
+    se2 = np.array([e["se"] ** 2 for e in ests])
+    theta = float(np.median(th))
+    se = float(np.sqrt(np.median(se2 + (th - theta) ** 2)))
+    agg = {"theta": theta, "se": se, "ci_low": theta - 1.959964 * se,
+           "ci_high": theta + 1.959964 * se, "t": theta / se if se > 0 else np.nan}
+    return agg, ests, first[0], first[1]
 
 
 def meal_counts(year: int) -> pd.DataFrame:
@@ -105,17 +136,19 @@ def run() -> dict:
     X, _, _ = F.design(df, extra=["log_pay_prior", "food_prior", "prior_growth_share"])
 
     rows = []
-    ry, rd = crossfit_residuals(X, y, d, True)
-    main = plr(ry, rd)
-    rows.append({"test": "main estimate", "detail": "any brand meal, full controls", **main})
+    seeds = range(N_SPLITS)
+    main, main_splits, ry, rd = repeated_split(X, y, d, seeds)
+    rows.append({"test": "main estimate",
+                 "detail": f"any brand meal, full controls, median of {N_SPLITS} splits", **main})
 
     # 1. negative control: unrelated-company meals, holding this brand's meals fixed
     d_nc = (df["food_unrelated_n"] > 0).to_numpy(dtype=float)
     X_nc = np.column_stack([X, d])
-    ry_nc, rd_nc = crossfit_residuals(X_nc, y, d_nc, True, seed=3)
-    nc = plr(ry_nc, rd_nc)
+    nc, nc_splits, _, _ = repeated_split(X_nc, y, d_nc, range(100, 100 + N_SPLITS))
     rows.append({"test": "negative-control treatment",
-                 "detail": "meal from a company with no anticoagulant", **nc})
+                 "detail": f"meal from a company with no anticoagulant, median of {N_SPLITS} splits",
+                 **nc})
+    ratios = [abs(n["theta"]) / abs(m["theta"]) for n, m in zip(nc_splits, main_splits, strict=True)]
 
     # 2. randomisation inference
     strata = (df["specialty_group"].astype(str) + "|" + df["food_prior"].astype(int).astype(str)).to_numpy()
@@ -157,6 +190,10 @@ def run() -> dict:
         "negative_control_theta_points": round(100 * nc["theta"], 3),
         "negative_control_ci_points": [round(100 * nc["ci_low"], 3), round(100 * nc["ci_high"], 3)],
         "negative_control_grade": nc_grade,
+        "negative_control_ratio": round(abs(nc["theta"]) / abs(main["theta"]), 3),
+        "negative_control_ratio_range": [round(min(ratios), 3), round(max(ratios), 3)],
+        "negative_control_splits_at_or_over_half": int(sum(r >= 0.5 for r in ratios)),
+        "dml_splits": N_SPLITS,
         "negative_control_passes": nc_grade == "pass",
         # The part of the estimate an unrelated company's meal also "earns" is
         # not this brand's visit. Subtracting it bounds the brand-specific part.
@@ -169,17 +206,18 @@ def run() -> dict:
         "pre_period_theta_points": round(100 * pre["theta"], 3),
         "pre_period_ci_points": [round(100 * pre["ci_low"], 3), round(100 * pre["ci_high"], 3)],
         "reading": ("the estimate survives randomisation and rises with dose, but about half of it "
-                    "also appears for unrelated companies' meals: read the brand-specific effect as "
-                    "the lower end of the range; the pilot remains the causal test"
+                    f"also appears for unrelated companies' meals ({abs(nc['theta']) / abs(main['theta']):.2f} "
+                    f"of it; {min(ratios):.2f}-{max(ratios):.2f} across splits, on the half-size line): "
+                    "read the brand-specific effect as the lower end of the range; the pilot remains "
+                    "the causal test"
                     if nc_grade != "pass" else
                     "rules out the cheapest explanations; the pilot remains the causal test"),
     }
     passed = sum([res["negative_control_passes"], res["permutation_passes"],
                   res["dose_response_monotone"]])
     res["tests_passed"] = f"{passed}/3" + (" (negative control partial)" if nc_grade == "partial" else "")
-    # Note for readers of the manifest: the grade sits close to the half-size
-    # line (0.32-0.33 pts against 0.65), so it can flip between "partial" and
-    # "fail" from run to run. Either way the brand-specific range is the reading.
+    # The ratio sits near the half-size line, so the grade is taken on the
+    # repeated-split median and the per-split range is published beside it.
     log.info("PLACEBO: main %+.2f pts | negative control %+.2f [%+.2f, %+.2f] (%s) | "
              "permutation p=%.3f (%s) | dose %s (%s) | pre-period %+.2f pts.",
              res["main_theta_points"], res["negative_control_theta_points"],

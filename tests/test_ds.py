@@ -208,3 +208,17 @@ def test_permutation_test_flags_a_real_effect_and_not_a_null():
     p_real, _ = placebo.permutation_test(0.4 * d + noise, d, strata, theta=0.4, n_perm=100)
     p_null, _ = placebo.permutation_test(noise, d, strata, theta=0.0, n_perm=100)
     assert p_real < 0.05 and p_null > 0.5
+
+
+def test_repeated_split_recovers_an_injected_effect_and_widens_for_split_noise():
+    from src.ds import placebo
+    rng = np.random.default_rng(9)
+    n = 3000
+    X = rng.normal(size=(n, 3))
+    d = (rng.random(n) < 1 / (1 + np.exp(-X[:, 0]))).astype(float)
+    y = 0.3 * d + 0.5 * X[:, 0] + rng.normal(scale=0.5, size=n)
+    agg, splits, ry, rd = placebo.repeated_split(X, y, d, range(3))
+    assert len(splits) == 3 and ry.shape == (n,) and rd.shape == (n,)
+    assert agg["ci_low"] < 0.3 < agg["ci_high"]
+    assert agg["theta"] == pytest.approx(np.median([s["theta"] for s in splits]))
+    assert agg["se"] >= min(s["se"] for s in splits)
