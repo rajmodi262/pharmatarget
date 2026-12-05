@@ -272,7 +272,7 @@ function CallTable({ rows, onOpen }: { rows: CallListRow[]; onOpen: (npi: number
                   {r.city ?? "––"}, {r.state ?? "––"} · NPI <span className="num">{r.npi}</span>
                 </span>
               </td>
-              <td className="px-3 py-2 text-ink-mute">{r.specialty_group ?? "––"}</td>
+              <td className="px-3 py-2 text-ink-mute">{r.specialty ?? r.specialty_group ?? "––"}</td>
               <td className="num px-3 py-2 text-right">{fmt(r.calls_per_month, 1)}</td>
               <td className="px-3 py-2 text-right">
                 <DecileChip decile={r.opportunity_decile} kind="opportunity" />
@@ -313,7 +313,7 @@ function CallCards({ rows, onOpen }: { rows: CallListRow[]; onOpen: (npi: number
               <span className="num shrink-0 text-small">{fmt(r.calls_per_month, 1)} calls/mo</span>
             </span>
             <span className="mt-0.5 block text-micro text-ink-mute normal-case tracking-normal">
-              {r.specialty_group ?? "––"} · {r.city ?? "––"}, {r.state ?? "––"}
+              {r.specialty ?? r.specialty_group ?? "––"} · {r.city ?? "––"}, {r.state ?? "––"}
             </span>
             {r.why && <span className="mt-1.5 block text-small">{r.why}</span>}
             <span className="mt-1 block text-micro text-ink-mute normal-case tracking-normal">

@@ -619,6 +619,7 @@ export interface CallListRow {
   city: string | null;
   state: string | null;
   zip3: string | null;
+  specialty: string | null;
   specialty_group: string | null;
   class_fills: number | null;
   brand_share: number | null;

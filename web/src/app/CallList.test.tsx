@@ -18,7 +18,7 @@ const OPTIONS = [
 
 const ROW = {
   last_name: "OBATAKE", first_name: "SHARON", city: "BELLFLOWER", state: "CA", zip3: "907",
-  specialty_group: "Other", class_fills: 2429, brand_share: 0, opportunity: 4865,
+  specialty: "Pharmacist", specialty_group: "Other", class_fills: 2429, brand_share: 0, opportunity: 4865,
   opportunity_decile: 10, calls_per_month: 2, is_target: true, p_active: 0.11,
   forecast_lo: 11, forecast_mid: 26, forecast_hi: 81,
 };

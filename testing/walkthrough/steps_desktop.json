@@ -1,0 +1,1202 @@
+{
+ "log": [
+  {
+   "section": "1 · Landing story",
+   "step": "Open the project: the landing story loads",
+   "status": "PASS",
+   "seconds": 0.0,
+   "note": "loaded in 2.2s"
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "First screen: what does a new visitor see?",
+   "status": "PASS",
+   "seconds": 0.05,
+   "note": "PharmaTarget 01 / 07 Skip to the tool THE DEFAULT ARITHMETIC The industry ranks "
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Scroll the whole story, act by act",
+   "status": "PASS",
+   "seconds": 24.28,
+   "note": "scrolled 18900px"
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 1 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 2 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 3 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 4 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.78,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 5 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 6 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "Jump to act 7 with the progress dots",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "'Read the method' link works",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": "http://127.0.0.1:8010/app/method"
+  },
+  {
+   "section": "1 · Landing story",
+   "step": "'Skip to the tool' link opens the app",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": "http://127.0.0.1:8010/app"
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Hero: the one-line recommendation and 4 headline tiles",
+   "status": "PASS",
+   "seconds": 0.02,
+   "note": "Target the gap, not the volume."
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Headline tiles finish counting up to real values",
+   "status": "PASS",
+   "seconds": 2.53,
+   "note": "1.19× | 91% | 1.19× | 91% | 90% | 86%"
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Scroll the Overview: ticker, three decisions, evidence charts",
+   "status": "PASS",
+   "seconds": 4.25,
+   "note": "scrolled 2796px"
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Absolute growth captured'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Share-growth captured'",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Net branded fills'",
+   "status": "PASS",
+   "seconds": 0.71,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Class volume'",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Opportunity'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Prescribers'",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Class volume reached'",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Opportunity reached'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Zoom: the 60-rep budget'",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Chart toggle: 'Whole market'",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Download the one-page memo (PDF)",
+   "status": "PASS",
+   "seconds": 0.03,
+   "note": "onepager.pdf 40 KB"
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Call-to-action 'See the list' goes to /app/targets",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Call-to-action 'See the map' goes to /app/territories",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Call-to-action 'Design the pilot' goes to /app/lab",
+   "status": "PASS",
+   "seconds": 0.78,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Call-to-action 'Read the case' goes to /app/case",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "2 · Overview (the answer)",
+   "step": "Call-to-action 'Open the decision lab' goes to /app/lab",
+   "status": "PASS",
+   "seconds": 0.81,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Issue tree: governing question and branches render",
+   "status": "PASS",
+   "seconds": 2.86,
+   "note": "scrolled 3354px"
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis A1 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis A2 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis A3 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis A4 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.71,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis B1 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis B2 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.82,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis C1 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.7,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis C2 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Open hypothesis D1 and read its verdict",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “is a number nobody chose…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.7,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “Drug-price negotiation…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “Meal payments…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “back-test just rewards…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “Medicare-only…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Red team card: “found growth, not persuadable…” flips to the answer",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Data lag hides…'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Formulary or payer…'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Hold-out contaminated…'",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Medicare price cut…'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Reps keep calling…'",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "3 · The Case (issue tree, red team, risks)",
+   "step": "Risk matrix: 'Territory change breaks…'",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Decision Lab loads its live models",
+   "status": "PASS",
+   "seconds": 2.79,
+   "note": "scrolled 4352px"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Your belief about the response",
+   "status": "PASS",
+   "seconds": 2.16,
+   "note": "0 -> 0.15"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: How unsure you are (log-sd)",
+   "status": "PASS",
+   "seconds": 2.07,
+   "note": "1 -> 1.15"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Opportunity weight in the blend",
+   "status": "PASS",
+   "seconds": 1.92,
+   "note": "0.5 -> 0.5"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Assumed call response",
+   "status": "PASS",
+   "seconds": 1.07,
+   "note": "-1.76102999566398 -> -1.72102999566398"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Net revenue per 30-day fill",
+   "status": "PASS",
+   "seconds": 1.06,
+   "note": "380 -> 376"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Horizon (to generic entry)",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": "2 -> 3"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Share of list held out (no calls)",
+   "status": "PASS",
+   "seconds": 0.85,
+   "note": "0.2 -> 0.23"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: Duration",
+   "status": "PASS",
+   "seconds": 0.64,
+   "note": "6 -> 8"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Slider: True effect, × break-even",
+   "status": "PASS",
+   "seconds": 0.83,
+   "note": "1 -> 1.15"
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ volume' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ 50/50' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ opp.' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ base' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.71,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ break-even' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ 0.5×' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ 2×' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ IRA 2026' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ old config' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.72,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ 1 yr' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Preset marker '▲ 2 qtrs' snaps the slider",
+   "status": "PASS",
+   "seconds": 0.71,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Regret (what you would wish you had done)'",
+   "status": "PASS",
+   "seconds": 0.7,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Value vs holding'",
+   "status": "PASS",
+   "seconds": 0.71,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Territory split'",
+   "status": "PASS",
+   "seconds": 0.69,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Prescriber hold-out'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Endpoint: branded fills'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Toggle: 'Endpoint: share points'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "4 · Decision Lab (drag the assumptions)",
+   "step": "Checkbox in the lab toggles",
+   "status": "PASS",
+   "seconds": 0.21,
+   "note": "toggled"
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab: scroll all sections",
+   "status": "PASS",
+   "seconds": 5.22,
+   "note": "scrolled 7076px"
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Value capture @k (primary)'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'NDCG@k'",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Precision@k'",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Lift vs random'",
+   "status": "PASS",
+   "seconds": 0.78,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Absolute capture'",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Cumulative gain'",
+   "status": "PASS",
+   "seconds": 0.81,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Top 10%'",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Whole market'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'out-of-time · conformal'",
+   "status": "PASS",
+   "seconds": 1.98,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'out-of-time · Mondrian conformal'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'out-of-time · uncalibrated quantiles'",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'in-period (calibration half)'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Specialty'",
+   "status": "PASS",
+   "seconds": 1.84,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Region'",
+   "status": "PASS",
+   "seconds": 0.8,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Size'",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Rural / urban'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Raw share'",
+   "status": "PASS",
+   "seconds": 1.04,
+   "note": ""
+  },
+  {
+   "section": "5 · Model Lab (evaluation, uncertainty, causal ML)",
+   "step": "Model Lab view: 'Empirical-Bayes shrunk'",
+   "status": "PASS",
+   "seconds": 0.87,
+   "note": ""
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Targets: 267k prescribers ranked, paged in SQL",
+   "status": "PASS",
+   "seconds": 0.01,
+   "note": "267,171 prescribers · page 1 of 1,336"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Name, Specialty and State headers are not sortable (by design)",
+   "status": "PASS",
+   "seconds": 0.03,
+   "note": ""
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by NPI (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.66,
+   "note": "1003000126 ENKESHAFI, A. Hospitalist MD "
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by CLASS FILLS (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.63,
+   "note": "1104054162 BALASUNDARAM, N. Vascular Sur"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by BRAND SHARE (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.64,
+   "note": "1003002858 GIBSON, A. Nurse Practitioner"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by OPP (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.66,
+   "note": "1003144528 KIREYEV, D. Cardiology MA 219"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by VOL (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.64,
+   "note": "1003006396 RUSH, M. Nurse Practitioner T"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort by CALLS/MO (twice: asc/desc)",
+   "status": "PASS",
+   "seconds": 1.62,
+   "note": "1003000126 ENKESHAFI, A. Hospitalist MD "
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Sort back by OPPORTUNITY",
+   "status": "PASS",
+   "seconds": 0.13,
+   "note": ""
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Next page",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Previous page",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": ""
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Press '/' to jump to search",
+   "status": "PASS",
+   "seconds": 0.18,
+   "note": "f-q"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Search by name: 'smith'",
+   "status": "PASS",
+   "seconds": 1.3,
+   "note": "1,453 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Search by NPI prefix: '1386717486'",
+   "status": "PASS",
+   "seconds": 1.29,
+   "note": "1 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Nonsense search shows an empty state, not an error",
+   "status": "PASS",
+   "seconds": 1.3,
+   "note": "no '0 prescribers' text"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by state: TX",
+   "status": "PASS",
+   "seconds": 1.31,
+   "note": "16,282 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Cardiology",
+   "status": "PASS",
+   "seconds": 1.01,
+   "note": "1,662 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Internal Medicine",
+   "status": "PASS",
+   "seconds": 1.02,
+   "note": "3,667 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Primary Care",
+   "status": "PASS",
+   "seconds": 1.01,
+   "note": "4,065 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Advanced Practice",
+   "status": "PASS",
+   "seconds": 1.0,
+   "note": "4,475 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Hem/Onc",
+   "status": "PASS",
+   "seconds": 1.01,
+   "note": "253 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Nephrology",
+   "status": "PASS",
+   "seconds": 1.01,
+   "note": "143 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Neurology",
+   "status": "PASS",
+   "seconds": 1.0,
+   "note": "63 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Filter by specialty: Other",
+   "status": "PASS",
+   "seconds": 0.99,
+   "note": "1,954 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Opportunity decile slider ≥ 8",
+   "status": "PASS",
+   "seconds": 0.63,
+   "note": "8"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "'Targets only' checkbox",
+   "status": "PASS",
+   "seconds": 1.13,
+   "note": "595 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Export current view (CSV)",
+   "status": "PASS",
+   "seconds": 60.55,
+   "note": "pharmatarget_targets.csv 73 KB"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Clear all filters",
+   "status": "PASS",
+   "seconds": 0.77,
+   "note": "267,171 prescribers"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Open a prescriber: detail drawer with trend, payments, 'why'",
+   "status": "PASS",
+   "seconds": 1.66,
+   "note": "PRESCRIBER  TRESSER, J.  Pharmacist · MARTINEZ, CA  NPI 1386717486 · Loyal Advocates  Clos"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Scroll inside the drawer",
+   "status": "PASS",
+   "seconds": 1.03,
+   "note": "ok"
+  },
+  {
+   "section": "6 · Targets (prescriber list)",
+   "step": "Escape closes the drawer",
+   "status": "PASS",
+   "seconds": 0.7,
+   "note": ""
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Territory picker: 60 territories to choose from",
+   "status": "PASS",
+   "seconds": 0.02,
+   "note": "60 territory cards"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Sort territories by targets / number / opportunity",
+   "status": "PASS",
+   "seconds": 0.27,
+   "note": "sorted"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Pick territory T28 from its card",
+   "status": "PASS",
+   "seconds": 2.01,
+   "note": "Who to see this month, in what order, and why."
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Read the visit-ordered list: calls/mo, reason, 2025 forecast",
+   "status": "PASS",
+   "seconds": 9.9,
+   "note": "scrolled 12365px"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Switch territory with the dropdown (T0)",
+   "status": "PASS",
+   "seconds": 1.64,
+   "note": "http://127.0.0.1:8010/app/calls?t=0"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Include non-targets: paged 500 at a time (no freeze)",
+   "status": "PASS",
+   "seconds": 1.73,
+   "note": "1.7s; Showing 500 of 19,143"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "'Show 500 more'",
+   "status": "PASS",
+   "seconds": 1.07,
+   "note": "more rows"
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Open a prescriber from the call list",
+   "status": "PASS",
+   "seconds": 1.67,
+   "note": ""
+  },
+  {
+   "section": "7 · Call List (one rep's territory)",
+   "step": "Download the call list CSV (for Excel / CRM)",
+   "status": "PASS",
+   "seconds": 60.52,
+   "note": "pharmatarget_territory_0_calllist.csv 19 KB"
+  },
+  {
+   "section": "8 · Territories (alignment map)",
+   "step": "Map of territories renders",
+   "status": "PASS",
+   "seconds": 1.22,
+   "note": "scrolled 1045px"
+  },
+  {
+   "section": "8 · Territories (alignment map)",
+   "step": "Alignment: 'Before — alphabetical'",
+   "status": "PASS",
+   "seconds": 0.76,
+   "note": ""
+  },
+  {
+   "section": "8 · Territories (alignment map)",
+   "step": "Alignment: 'Plain k-means'",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": ""
+  },
+  {
+   "section": "8 · Territories (alignment map)",
+   "step": "Alignment: 'After — optimised'",
+   "status": "PASS",
+   "seconds": 0.81,
+   "note": ""
+  },
+  {
+   "section": "8 · Territories (alignment map)",
+   "step": "Rep-count slider re-solves the territories",
+   "status": "PASS",
+   "seconds": 2.64,
+   "note": "2 -> 4"
+  },
+  {
+   "section": "9 · Response & Method",
+   "step": "Promotion evidence page: DiD, matching, DML, placebo",
+   "status": "PASS",
+   "seconds": 0.91,
+   "note": "scrolled 900px"
+  },
+  {
+   "section": "9 · Response & Method",
+   "step": "Method: data sources, quality gates, contracts",
+   "status": "PASS",
+   "seconds": 1.99,
+   "note": "scrolled 2406px"
+  },
+  {
+   "section": "9 · Response & Method",
+   "step": "Data-source links point to official CMS / CDC / Census pages",
+   "status": "PASS",
+   "seconds": 0.02,
+   "note": "cdc.gov, census.gov, data.cms.gov, openpaymentsdata.cms.gov"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Brief opens on slide 1",
+   "status": "PASS",
+   "seconds": 0.01,
+   "note": "Slide 1 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 2",
+   "status": "PASS",
+   "seconds": 0.4,
+   "note": "Slide 2 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 3",
+   "status": "PASS",
+   "seconds": 0.39,
+   "note": "Slide 3 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 4",
+   "status": "PASS",
+   "seconds": 0.4,
+   "note": "Slide 4 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 5",
+   "status": "PASS",
+   "seconds": 0.4,
+   "note": "Slide 5 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 6",
+   "status": "PASS",
+   "seconds": 0.49,
+   "note": "Slide 6 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 7",
+   "status": "PASS",
+   "seconds": 0.42,
+   "note": "Slide 7 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 8",
+   "status": "PASS",
+   "seconds": 0.49,
+   "note": "Slide 8 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 9",
+   "status": "PASS",
+   "seconds": 0.42,
+   "note": "Slide 9 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Arrow → to slide 10",
+   "status": "PASS",
+   "seconds": 0.4,
+   "note": "Slide 10 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Previous-slide button",
+   "status": "PASS",
+   "seconds": 0.73,
+   "note": "Slide 9 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Home key → first slide",
+   "status": "PASS",
+   "seconds": 0.08,
+   "note": "Slide 1 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Slide dots: jump to slide 7",
+   "status": "PASS",
+   "seconds": 0.74,
+   "note": "Slide 7 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Out-of-range link ?s=99 lands on the last slide (no crash)",
+   "status": "PASS",
+   "seconds": 1.21,
+   "note": "Slide 10 of 10"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Deck PDF download",
+   "status": "PASS",
+   "seconds": 0.04,
+   "note": "executive.pdf 516 KB"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Full analysis PDF download",
+   "status": "PASS",
+   "seconds": 0.02,
+   "note": "full.pdf 339 KB"
+  },
+  {
+   "section": "10 · Brief (present mode)",
+   "step": "Exit returns to the tool",
+   "status": "PASS",
+   "seconds": 0.75,
+   "note": "http://127.0.0.1:8010/app"
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Hard refresh on a deep link (/app/targets)",
+   "status": "PASS",
+   "seconds": 2.17,
+   "note": ""
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Browser Back and Forward",
+   "status": "PASS",
+   "seconds": 2.97,
+   "note": "http://127.0.0.1:8010/app/case"
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Unknown page redirects to the landing story",
+   "status": "PASS",
+   "seconds": 1.37,
+   "note": "http://127.0.0.1:8010/"
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Unknown API path returns 404 JSON",
+   "status": "PASS",
+   "seconds": 0.02,
+   "note": "404 application/json"
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Health endpoint: REAL data, no missing views",
+   "status": "PASS",
+   "seconds": 0.01,
+   "note": "{\"status\":\"ok\",\"data_mode\":\"REAL\",\"version\":\"2.0.0\",\"missing_core_views\":[],\"pipeline_run\":{}}"
+  },
+  {
+   "section": "11 · Robustness (refresh, back, bad links, API docs)",
+   "step": "Interactive API docs (/docs) open",
+   "status": "PASS",
+   "seconds": 4.17,
+   "note": "scrolled 1681px"
+  }
+ ],
+ "errors": []
+}

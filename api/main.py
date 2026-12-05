@@ -372,7 +372,7 @@ def _calllist_rows(territory: int, n_reps: int, targets_only: bool) -> list[dict
         f"""SELECT row_number() OVER (ORDER BY h.is_target DESC, h.opportunity DESC,
                                       h.npi) AS priority,
                    h.npi, h.last_name, h.first_name, h.city, h.state, h.zip3,
-                   h.specialty_group, h.class_fills, h.brand_share, h.opportunity,
+                   h.specialty, h.specialty_group, h.class_fills, h.brand_share, h.opportunity,
                    h.opportunity_decile, h.calls_per_month, h.is_target,
                    {why}, {fc}
             FROM hcps h

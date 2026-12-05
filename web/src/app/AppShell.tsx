@@ -150,6 +150,11 @@ export function AppShell() {
             {item.label}
           </NavLink>
         ))}
+        {/* The desktop rail's two CTAs, so a phone can reach the brief and the story too. */}
+        <Link to="/brief" className="whitespace-nowrap rounded-full px-3 py-1.5 text-small no-underline"
+          style={{ color: "var(--terracotta-hi)" }}>Present the brief ▶</Link>
+        <Link to="/story" className="whitespace-nowrap rounded-full px-3 py-1.5 text-small no-underline"
+          style={{ color: "var(--terracotta-hi)" }}>Watch the story →</Link>
       </nav>
 
       <main
