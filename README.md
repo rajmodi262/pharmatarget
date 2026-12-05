@@ -91,7 +91,8 @@ with the baseline and keeps **≥ 94%** of the top three deciles; worst case
 **2. Each pure rule wins one metric — so the decision is the blend** · *back-tested*
 
 Realised 2024 outcomes of each rule's list at the size 60 reps can actually
-serve (8,878 prescribers):
+serve (8,878 prescribers: the call plan built on the 2022→23 market; the same
+rule on the latest data gives the live list of 8,870):
 
 | Targeting rule | Share capture | Absolute capture | Net branded fills | Median base |
 |---|---|---|---|---|

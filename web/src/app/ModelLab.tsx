@@ -256,8 +256,8 @@ function Body({ d, shr, ev, cf, er, ca, up, ex, ab, dr, nw, ce, pl }: {
       <Section n="08" title="MLOps" kind="ARITHMETIC"
         head="Stable inputs, a stable relationship, every contract passing: no retrain triggered">
         <div className="grid gap-8 xl:grid-cols-[1.3fr_1fr]">
-          <div><p className="eyebrow mb-2">Population stability index by input and year</p><DriftHeat rows={d.drift} /></div>
-          <div className="space-y-4">
+          <div className="min-w-0"><p className="eyebrow mb-2">Population stability index by input and year</p><DriftHeat rows={d.drift} /></div>
+          <div className="min-w-0 space-y-4">
             <div className="card p-4">
               <p className="eyebrow">Concept drift</p>
               <p className="mt-1 text-small">Score–growth rank correlation{" "}

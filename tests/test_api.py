@@ -136,6 +136,16 @@ def test_reason_names_anticoagulant_clinics():
 
 # ------------------------------------------------------------- errors
 
-def test_unknown_api_route_is_404_json(client):
+def test_unknown_npi_is_404_json(client):
     r = client.get("/api/hcps/123")        # not a real NPI
     assert r.status_code == 404 and "detail" in r.json()
+
+
+def test_unknown_api_route_is_404_json(client):
+    # Without the guard the SPA fallback answered 200 text/html here.
+    r = client.get("/api/no-such-route")
+    assert r.status_code == 404 and "detail" in r.json()
+
+
+def test_absurd_page_is_rejected_not_500(client):
+    assert client.get("/api/hcps", params={"page": 9223372036854775807}).status_code == 422

@@ -18,7 +18,7 @@ import uuid
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from api import db
@@ -216,7 +216,7 @@ def list_hcps(
     q: str | None = Query(None, description="name or NPI prefix"),
     sort: str = Query("opportunity"),
     desc: bool = True,
-    page: int = Query(1, ge=1),
+    page: int = Query(1, ge=1, le=1_000_000),
     page_size: int = Query(50, ge=1, le=500),
 ) -> dict:
     """Filtered, sorted, paginated prescriber list. All work happens in SQL."""
@@ -271,19 +271,15 @@ def _hcp_filters(state: str | None, specialty: str | None, segment: str | None,
     return " AND ".join(where), args
 
 
-def _csv_response(rows: list[dict], filename: str) -> StreamingResponse:
-    def gen():
-        buf = io.StringIO()
-        w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()) if rows else ["npi"])
-        w.writeheader()
-        yield buf.getvalue()
-        for r in rows:
-            buf.seek(0), buf.truncate(0)
-            w.writerow(r)
-            yield buf.getvalue()
-
-    return StreamingResponse(
-        gen(), media_type="text/csv",
+def _csv_response(rows: list[dict], filename: str) -> Response:
+    # One write, one send: the rows are already in memory, and streaming them a row
+    # per chunk cost a threadpool hop each (50k rows took ~2 minutes).
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()) if rows else ["npi"])
+    w.writeheader()
+    w.writerows(rows)
+    return Response(
+        buf.getvalue(), media_type="text/csv",
         headers={"Content-Disposition": f"attachment; filename={filename}"})
 
 
@@ -334,7 +330,7 @@ def hcp_detail(npi: int) -> dict:
 def export_hcps(state: str | None = None, specialty: str | None = None,
                 segment: str | None = None, decile_min: int = Query(1, ge=1, le=10),
                 decile_max: int = Query(10, ge=1, le=10), targets_only: bool = False,
-                q: str | None = None, limit: int = Query(50_000, ge=1, le=200_000)):
+                q: str | None = None, limit: int = Query(500_000, ge=1, le=500_000)):
     """Streaming CSV of exactly the filter set on screen."""
     _require("hcps")
     clause, args = _hcp_filters(state, specialty, segment, decile_min, decile_max,
@@ -926,6 +922,9 @@ if _WEB_DIR is not None:
         /api/* never reaches here: those routes are registered above and FastAPI
         matches in declaration order.
         """
+        # A mistyped API call must fail as JSON, not come back 200 with the app shell.
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(404, "Not Found")
         candidate = (_WEB_DIR / full_path).resolve()
         # Guard against path traversal before touching the filesystem.
         if (

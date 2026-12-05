@@ -139,10 +139,7 @@ export function CallList() {
               }
             />
           ) : (
-            <>
-              <CallTable rows={rows} onOpen={setOpenNpi} />
-              <CallCards rows={rows} onOpen={setOpenNpi} />
-            </>
+            <PagedRows key={`${territory}-${targetsOnly}`} rows={rows} onOpen={setOpenNpi} />
           )}
           <SourceLine>
             Priority: targets first, then modelled opportunity. "Why" is the largest TreeSHAP
@@ -213,6 +210,30 @@ function TerritoryPicker({ options, onPick }: {
 }
 
 /* ---------------------------------------------------------------- table */
+
+// "Include non-targets" can return 50k+ rows; drawing them all froze the page for
+// ~40s. Render in pages of 500 — the CSV export still carries every row.
+const PAGE = 500;
+
+function PagedRows({ rows, onOpen }: { rows: CallListRow[]; onOpen: (npi: number) => void }) {
+  const [shown, setShown] = useState(PAGE);
+  const visible = rows.length > shown ? rows.slice(0, shown) : rows;
+  return (
+    <>
+      <CallTable rows={visible} onOpen={onOpen} />
+      <CallCards rows={visible} onOpen={onOpen} />
+      {rows.length > shown && (
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-small text-ink-mute">
+          <span>Showing {fmt(shown)} of {fmt(rows.length)} — the CSV has all of them.</span>
+          <button type="button" onClick={() => setShown((n) => n + PAGE)}
+            className="rounded border border-rule px-3 py-1.5 hover:border-signal hover:text-signal">
+            Show {fmt(Math.min(PAGE, rows.length - shown))} more
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
 
 function forecastText(r: CallListRow): string {
   if (r.forecast_lo === null || r.forecast_hi === null) return "––";

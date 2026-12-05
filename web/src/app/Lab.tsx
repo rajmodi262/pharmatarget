@@ -153,7 +153,7 @@ export function Lab() {
 
         {bc && (
           <div className="mt-8 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-            <div>
+            <div className="min-w-0">
               <p className="eyebrow mb-2">Payoff and regret over {bc.horizon_years} years, by the true response</p>
               <PayoffMatrix bc={bc} />
               <p className="mt-2 text-micro text-ink-faint normal-case tracking-normal">

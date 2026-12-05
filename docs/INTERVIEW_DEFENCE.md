@@ -86,3 +86,17 @@ reasoning is not.
 1. Get client data before modelling; public data sets the ceiling.
 2. Agree the business guardrail (the 90% floor) before the back-test, not after.
 3. Fewer modules, sooner: the decision needed the back-test, the business case and the pilot design; the rest is assurance.
+
+## 9. Questions an independent test raised (and the honest answers)
+
+A six-persona test of the running app (layman, two students, tech lead, QA engineer, HR)
+asked 939 questions. These are the ones an interviewer is most likely to ask too.
+
+| Question | Answer |
+|---|---|
+| Why are the top nine targets pharmacists? | They write 5k–67k anticoagulant fills a year: these are anticoagulation-clinic pharmacists, who really do manage DOAC and warfarin patients, so they belong on the list. But reps can't detail a pharmacist the way they detail a cardiologist, so in a real deployment I'd route them to a separate pharmacy/medical-affairs channel rather than the rep call plan. The table now shows the CMS specialty ("Pharmacist"), not the model's peer group ("Other"). |
+| "Achievable share" is 100% for almost everyone. Isn't that broken? | It's the model's weakest assumption, and I'd say so. The benchmark is the 75th percentile of brand share inside specialty × region; because most prescribers have few fills, their share is exactly 0 or 1, so the 75th percentile is 1.0 for ~96% of 2024 prescribers. Opportunity then reduces to "class volume not yet on brand". The back-test still shows the ranking orders realised growth, and the beta-binomial shrinkage in `src/ds/shrinkage.py` is the fix: compute the benchmark on shrunk shares (and fills-weighted), then rerun the back-test. |
+| Why do some cardiologists show up under "Other"? | The specialty grouping in `src/sql/01_stg_prescribers.sql` misses some CMS spellings ("Hematology-Oncology", "Clinical Cardiac Electrophysiology", "Pulmonary Disease", "Hospitalist"). It only affects the peer group used for the benchmark. Next step: complete the mapping and rerun. |
+| The 60-rep list is 8,870 in one place and 8,878 in another. Which is right? | Both. 8,878 is the list the call plan builds on the 2022→23 market, which the back-test scores on the 2024 holdout. 8,870 is the same rule applied to the latest data, i.e. the live list. Same rule, different year. |
+| What did the test break? | `/brief?s=99` crashed the deck; unknown `/api/*` paths answered 200 HTML; a huge `page` gave a 500; CSV export streamed one row per chunk (50k rows took ~2 minutes); "Include non-targets" drew 54k rows at once; three pages scrolled sideways on a phone; the Targets NPI and name columns touched. All fixed, with regression tests for the API cases. |
+| What's still open? | No auth or rate limiting (it's a single-tenant demo), no response compression, the Docker image installs unpinned dependencies while CI tests the lockfile, and jargon (decile, DiD, NDCG) has no in-app glossary — `docs/ba/KPI_DICTIONARY.md` covers the business terms. |

@@ -11,7 +11,7 @@
  * The printable version is the PDF deck (Deck PDF in the bar).
  */
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
@@ -40,8 +40,8 @@ export function Brief() {
   const callplan = useQuery({ queryKey: qk.callplan, queryFn: api.callplan });
   const territories = useQuery({ queryKey: qk.territories(60, "optimised"), queryFn: () => api.territories(60, "optimised") });
   const nav = useNavigate();
-  const [i, setI] = useState(() => {
-    const n = Number(new URLSearchParams(window.location.search).get("s"));
+  const [slide, setI] = useState(() => {
+    const n = Math.floor(Number(new URLSearchParams(window.location.search).get("s")));
     return Number.isFinite(n) && n >= 1 ? n - 1 : 0;
   });
 
@@ -114,6 +114,9 @@ export function Brief() {
   ];
 
   const n = slides.length;
+  // A shared link like ?s=99 must land on the last slide, not crash the deck.
+  const i = Math.min(slide, n - 1);
+  const touch = useRef<number | null>(null);  // phones: swipe left/right between slides
   const go = useCallback((k: number) => setI(Math.max(0, Math.min(n - 1, k))), [n]);
 
   useEffect(() => {
@@ -141,7 +144,14 @@ export function Brief() {
           entrance when its slide arrives rather than off-screen. The PDF deck is
           the printable version. */}
       <section key={i} className={`brief-slide ${slides[i]!.dark ? "slab" : ""}`}
-        aria-label={`Slide ${i + 1} of ${n}`}>
+        aria-label={`Slide ${i + 1} of ${n}`}
+        onTouchStart={(e) => { touch.current = e.touches[0]?.clientX ?? null; }}
+        onTouchEnd={(e) => {
+          const end = e.changedTouches[0]?.clientX;
+          const start = touch.current;
+          if (start !== null && end !== undefined && Math.abs(end - start) > 60) go(end < start ? i + 1 : i - 1);
+          touch.current = null;
+        }}>
         <SlideView sl={slides[i]!} k={i} n={n} />
       </section>
 
@@ -157,8 +167,8 @@ export function Brief() {
         <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label="Next slide">→</button>
         <span className="num ml-2 text-[12px]" style={{ color: "var(--text-mute)" }}>{i + 1} / {n}</span>
         <span className="mx-2 h-4 w-px" style={{ background: "rgba(248,238,234,.2)" }} />
-        <a href="/api/download/executive" className="brief-link">Deck PDF</a>
-        <a href="/api/download/onepager" className="brief-link">One-pager</a>
+        <a href="/api/download/executive" className="brief-link brief-pdf">Deck PDF</a>
+        <a href="/api/download/onepager" className="brief-link brief-pdf">One-pager</a>
         <Link to="/app" className="brief-link">Exit</Link>
       </nav>
     </div>
@@ -326,4 +336,5 @@ const BRIEF_CSS = `
 .brief-link:hover { color: var(--terracotta-hi); }
 @keyframes pop { from { opacity: 0; transform: scale(.2); } to { opacity: .9; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .brief-slide { animation: none; } }
+@media (max-width: 640px) { .brief-nav { gap: 8px; } .brief-pdf { display: none; } }
 `;

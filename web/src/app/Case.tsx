@@ -199,7 +199,7 @@ function IssueTree({ root, branches }: { root: string; branches: Branch[] }) {
   const [open, setOpen] = useState<string | null>("A3");
   let k = 0;
   return (
-    <div ref={ref} className="mb-14 grid gap-4 xl:grid-cols-[250px_1fr]">
+    <div ref={ref} className="mb-14 grid gap-4 overflow-x-clip xl:grid-cols-[250px_1fr]">
       <div className="slab self-start p-6 xl:sticky xl:top-8">
         <div>
           <p className="eyebrow" style={{ color: "var(--mauve)" }}>Governing question</p>

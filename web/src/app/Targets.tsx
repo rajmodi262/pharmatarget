@@ -354,6 +354,7 @@ function VirtualTable({ rows, sort, desc, onSort, onOpen, dimmed }: {
             className={[
               "eyebrow py-2 text-left transition-colors duration-instant",
               c.numeric ? "text-right" : "",
+              c.key === "npi" ? "pr-3" : "",
               c.sortable ? "cursor-pointer hover:text-ink" : "cursor-default",
               c.sortable === sort ? "text-ink" : "",
             ].join(" ")}
@@ -393,9 +394,12 @@ function VirtualTable({ rows, sort, desc, onSort, onOpen, dimmed }: {
                   transform: `translateY(${v.start}px)`,
                 }}
               >
-                <span className="num text-right">{r.npi}</span>
+                <span className="num pr-3 text-right">{r.npi}</span>
                 <span className="truncate">{personName(r.last_name, r.first_name)}</span>
-                <span className="truncate text-ink-mute">{r.specialty_group ?? "––"}</span>
+                {/* The CMS specialty, as the drawer shows it; the model's peer group is the tooltip. */}
+                <span className="truncate text-ink-mute" title={r.specialty_group ? `Peer group: ${r.specialty_group}` : undefined}>
+                  {r.specialty ?? r.specialty_group ?? "––"}
+                </span>
                 <span className="num">{r.state ?? "––"}</span>
                 <span className="num text-right">{fmt(r.class_fills)}</span>
                 <span className="flex items-center justify-end gap-1.5">
