@@ -3,9 +3,9 @@
 # nothing here needs a separate frontend host.
 #
 # Data strategy: the deploy bundle (data/deploy/) is COPIED into the image at
-# build time.  It is 36 MB of zstd-compressed parquet covering the top 50,000
-# prescribers by opportunity plus every aggregate table -- small enough for a
-# free-tier image layer and identical to the full dataset for all demo routes.
+# build time.  It is ~190 MB of zstd-compressed parquet covering all 267,171
+# in-market prescribers plus every aggregate table -- identical to the full
+# dataset for every route. The API peaks near 230 MB RAM on a full CSV export.
 # PHARMATARGET_DATA_DIR tells the API where to find it.
 #
 # Frontend strategy: web/dist/ is pre-built on the host (tsc + vite, ~1.6 s)
@@ -30,7 +30,7 @@ COPY api/ ./api/
 # Pre-built React dashboard (built on the host with portable Node).
 COPY web/dist/ ./web/dist/
 
-# Slimmed deploy bundle: top 50k prescribers + all aggregates, 36 MB.
+# Deploy bundle: every in-market prescriber + all aggregates, ~190 MB.
 # The env var tells api/db.py which directory to open; it logs the choice
 # at startup so a misconfigured path fails loudly rather than silently.
 COPY data/deploy/ ./data/deploy/

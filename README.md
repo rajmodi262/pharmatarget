@@ -359,7 +359,7 @@ CI) runs the same stages in one process. Read the findings at any point with
 `python -m src.utils.summary`.
 
 **Deployment.** `Dockerfile` and `render.yaml` serve the slim bundle in
-`data/deploy/` (top 50,000 prescribers by opportunity plus every aggregate,
+`data/deploy/` (all 267,171 in-market prescribers plus every aggregate,
 rebuilt by the pipeline's `deploy-bundle` stage). It is not currently live;
 `/api/meta` reports `data_scope` so a deployment always states that the
 browsable list is a subset.

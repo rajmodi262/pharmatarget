@@ -4,10 +4,10 @@ Why this module exists
 ----------------------
 data/processed/ is ~800 MB across 27 parquet files.  No free hosting tier
 accepts that, and GitHub's file limit (100 MB) blocks several individual
-files.  But the API only ever serves aggregates plus a paginated slice of
-prescribers, so a bundle containing the top ~50 000 prescribers by
-opportunity plus every aggregate table behaves identically to the full
-dataset for a demo.
+files.  But the API only ever serves aggregates plus the in-market
+prescribers, so a bundle of every in-market prescriber (267,171; ~190 MB,
+largest file ~75 MB) plus every aggregate table behaves identically to the
+full dataset.
 
 Contract
 --------
@@ -18,7 +18,8 @@ cost disk space and serve no endpoint.
 
 NPI keep-set
 ------------
-Picked once from hcp_call_plan ordered by opportunity DESC, then applied
+Every prescriber who writes the class (or, with --top-n, the top N by
+opportunity) is picked once from hcp_call_plan, then applied
 to every prescriber-level table so referential integrity is preserved: a
 row in hcp_metrics must exist for every NPI that /api/hcps/{npi} can
 return, or the detail drawer 404s on a row the list just displayed.
@@ -74,8 +75,8 @@ NPI_COL = "npi"
 COMPRESSION = "zstd"
 
 
-def _pick_npi_keep_set(proc: Path, top_n: int) -> frozenset[int]:
-    """Return the top `top_n` NPIs ordered by opportunity descending.
+def _pick_npi_keep_set(proc: Path, top_n: int | None) -> frozenset[int]:
+    """Every in-market NPI, or with `top_n` the top N by opportunity.
 
     hcp_call_plan is the canonical HCP table (the ''hcps'' view).  Ordering
     by opportunity there, not by class_fills, matches the API''s default sort
@@ -83,8 +84,11 @@ def _pick_npi_keep_set(proc: Path, top_n: int) -> frozenset[int]:
     """
     src = proc / "hcp_call_plan.parquet"
     # Read only the two columns we need -- the full file is 124 MB.
-    df = pd.read_parquet(src, columns=[NPI_COL, "opportunity"])
-    top = df.nlargest(top_n, "opportunity")[NPI_COL]
+    df = pd.read_parquet(src, columns=[NPI_COL, "opportunity", "class_fills"])
+    # Tie-break on class_fills: in-market prescribers with zero opportunity must
+    # rank ahead of non-writers (also zero), or --top-n 267171 drops some of them.
+    top = (df.loc[df["class_fills"] > 0, NPI_COL] if top_n is None  # every in-market prescriber
+           else df.nlargest(top_n, ["opportunity", "class_fills"])[NPI_COL])
     keep: frozenset[int] = frozenset(top.tolist())
     log.info(
         "NPI keep-set: top %d of %d by opportunity  (%.1f%%)",
@@ -168,14 +172,14 @@ def _log_size_table(rows: list[tuple[str, int, int]]) -> None:
     log.info("")
 
 
-def build_bundle(top_n: int, out_dir: Path) -> None:
+def build_bundle(top_n: int | None, out_dir: Path) -> None:
     """Main entry point: build the deploy bundle."""
     proc = ROOT / "data" / "processed"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     log.info("Building deploy bundle -> %s", out_dir)
     log.info("Source:  %s", proc)
-    log.info("top-n:   %d prescribers by opportunity", top_n)
+    log.info("top-n:   %s", "every in-market prescriber" if top_n is None else f"{top_n} by opportunity")
     log.info("")
 
     # ------------------------------------------------------------------
@@ -235,9 +239,9 @@ def main() -> None:
     ap.add_argument(
         "--top-n",
         type=int,
-        default=50_000,
+        default=None,
         metavar="N",
-        help="Number of top prescribers by opportunity to keep (default: 50000)",
+        help="Keep only the top N prescribers by opportunity (default: every in-market prescriber)",
     )
     ap.add_argument(
         "--out",

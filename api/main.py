@@ -335,13 +335,14 @@ def export_hcps(state: str | None = None, specialty: str | None = None,
     _require("hcps")
     clause, args = _hcp_filters(state, specialty, segment, decile_min, decile_max,
                                 targets_only, q)
-    rows = db.query(
+    body = db.query_csv(
         f"""SELECT npi, last_name, first_name, city, state, specialty_group,
                    class_fills, brand_fills, brand_share, opportunity,
                    opportunity_decile, volume_decile, calls_per_month
             FROM hcps WHERE {clause}
             ORDER BY opportunity DESC LIMIT ?""", args + [limit])
-    return _csv_response(rows, "pharmatarget_targets.csv")
+    return Response(body, media_type="text/csv", headers={
+        "Content-Disposition": "attachment; filename=pharmatarget_targets.csv"})
 
 
 # --------------------------------------------------------------------------- #
@@ -774,10 +775,10 @@ def meta() -> dict:
         "prescribers_served": prescribers_served,
         "prescribers_analysed": prescribers_analysed,
         "note": (
-            "This deployment serves the top 50,000 prescribers by opportunity "
-            "plus every aggregate table. All headline figures are computed on "
-            "the full 1.38M-prescriber universe; only the browsable list is "
-            "truncated."
+            f"This deployment serves {prescribers_served:,} of the "
+            f"{prescribers_analysed:,} prescribers analysed (those who write the "
+            "class, ranked by opportunity) plus every aggregate table. All headline "
+            "figures are computed on the full universe."
             if scope_mode == "deploy_bundle"
             else "This deployment serves the full analysed universe."
         ),
