@@ -38,7 +38,7 @@
 | 4.22 | Placebo negative control now uses the repeated-split DML median (Chernozhukov et al. 2018, section 3.4) over 5 fold assignments for both the main and the negative-control estimate, so the grade no longer depends on the seed. Result: ratio 0.50 (0.48-0.52 across splits), graded partial; brand-specific effect +0.33 to +0.65 pts | Placebo reading publishes the per-split range |
 | 4.23 | Analyst pack: `sql/analysis/` (ten questions, each with its finding in words) and `src/report/sql_answers.py`, which runs them over the marts and writes `docs/SQL_ANALYSIS.md`. SQL Q1 shows the modelled molecule gaining ~4 share pts a year in the real data, so the charter's "flat share" is labelled a case premise in the README | `make sql` |
 | 4.24 | `src/report/excel_model.py` writes `outputs/PharmaTarget_BusinessCase.xlsx`: inputs with a Low/Base/High switch, force economics, a response x price sensitivity grid, the minimax-regret table and the value-of-pilot table, all as live formulas over model outputs | `make excel` |
-| 4.25 | Business-analysis pack in `docs/ba/` (requirements with user stories and acceptance criteria, KPI dictionary, as-is/to-be process map, stakeholder map and RACI, UAT) and `docs/INTERVIEW_DEFENCE.md`; README opens with a by-role "start here" table. Fixed a literal `\n` in the Makefile's .PHONY line | |
+| 4.25 | Business-analysis pack in `docs/ba/` (requirements with user stories and acceptance criteria, KPI dictionary, as-is/to-be process map, stakeholder map and RACI, UAT); README opens with a by-role "start here" table. Fixed a literal `\n` in the Makefile's .PHONY line | |
 
 Tests: 240 Python, 73 web.
 
