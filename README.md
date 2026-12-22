@@ -23,6 +23,19 @@ The data is real and public: 80 million rows about medicines paid by US Medicare
 
 ![How much more growth the new list caught](outputs/figures/E2_backtest_lift.png)
 
+## How it works
+
+```mermaid
+flowchart LR
+  P["Medicare prescriptions<br/>by doctor and drug"] --> S["SQL tables, one row<br/>per doctor and year"]
+  O["Payments from<br/>drug companies"] --> S
+  G["Areas and population"] --> S
+  S --> C["58 data checks"] --> M["Model: how much more<br/>could this doctor grow?"]
+  M --> L["Visit list for 60 people"] --> T["Fair sales areas"]
+  M --> B["Test on a year<br/>the model never saw"]
+  L & T & B --> W["Slides, reports<br/>and web app"]
+```
+
 ## Run it
 
 ```bash
